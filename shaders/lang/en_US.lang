@@ -1,0 +1,34 @@
+# Softglow (English)
+
+# Profiles
+profile.cozy=Cozy (default)
+profile.golden=Golden hour
+profile.fresh=Fresh air
+profile.lite=Lite (fastest)
+profile.comment=Pick a mood first, then fine-tune the sliders below.
+
+# Screens
+screen.ADVANCED=Fine tuning
+screen.ADVANCED.comment=Color, vignette and grain
+
+# Options
+option.WARMTH=Warmth
+option.WARMTH.comment=How warm the picture feels. Lower is cooler, higher is more golden.
+
+option.SOFTNESS=Softness
+option.SOFTNESS.comment=How gently the highlights roll off. Higher is softer and hazier.
+
+option.GLOW=Glow
+option.GLOW.comment=Soft light around bright areas. Off is the cheapest.
+value.GLOW.0=Off
+value.GLOW.1=Soft
+value.GLOW.2=Dreamy
+
+option.SATURATION=Saturation
+option.SATURATION.comment=Color intensity. 1.0 keeps the original colors.
+
+option.VIGNETTE=Vignette
+option.VIGNETTE.comment=Darkens the edges of the screen to pull the eye to the center.
+
+option.GRAIN=Grain
+option.GRAIN.comment=A touch of film grain, so flat skies do not look too clean.

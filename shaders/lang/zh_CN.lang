@@ -1,0 +1,34 @@
+# Softglow 柔光（简体中文）
+
+# 配置档
+profile.cozy=温馨（默认）
+profile.golden=金色黄昏
+profile.fresh=清新
+profile.lite=轻量（最快）
+profile.comment=先选一个氛围，再用下面的滑块微调。
+
+# 界面
+screen.ADVANCED=精细调整
+screen.ADVANCED.comment=色彩、暗角与颗粒
+
+# 选项
+option.WARMTH=暖度
+option.WARMTH.comment=画面的暖色程度。越低越偏冷，越高越金黄。
+
+option.SOFTNESS=柔和度
+option.SOFTNESS.comment=高光过渡有多柔。越高越朦胧。
+
+option.GLOW=泛光
+option.GLOW.comment=亮部周围的柔光。关闭最省性能。
+value.GLOW.0=关闭
+value.GLOW.1=柔和
+value.GLOW.2=梦幻
+
+option.SATURATION=饱和度
+option.SATURATION.comment=颜色的浓淡。1.0 保持原来的色彩。
+
+option.VIGNETTE=暗角
+option.VIGNETTE.comment=压暗画面四角，让视线收到中心。
+
+option.GRAIN=颗粒
+option.GRAIN.comment=一点点胶片颗粒，平淡的天空不会显得太干净。
