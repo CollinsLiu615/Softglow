@@ -2,13 +2,15 @@
 
 ![Softglow - snowy plains](screenshots/2026-12-18_02.24.24.png)
 
+[![License: LGPL v3](https://img.shields.io/badge/License-LGPL_v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
+
 Softglow is a lightweight post-processing shader pack for Minecraft. It applies a warm, soft colour grade in a single full-screen pass, with dimension-aware moods and fluid tints, and is designed to remain usable on integrated graphics.
 
 ## Overview
 
 [Download the latest release](https://github.com/CollinsLiu615/Softglow/releases) · [Project page copy](docs/PROJECT_PAGE.md)
 
-Softglow operates on the final rendered image. The whole effect is one fragment-shader pass over the scene, controlled by a small option set. The result is a warmer, gentler picture with a low and predictable GPU cost.
+Softglow operates on the final rendered image. It adds no geometry, shadow maps, reflections or additional render targets: the whole effect is one fragment-shader pass over the scene, controlled by a small option set. The result is a warmer, gentler picture with a low and predictable GPU cost.
 
 The pack is written to the OptiFine shaderpack format (GLSL 1.20) and also runs under Iris. It is loader-independent and requires no mods.
 
@@ -73,4 +75,4 @@ Interleaved gradient noise after Jorge Jimenez (2014). Luminance weights: Rec.70
 
 ## License
 
-Copyright (c) 2026 CollinsLiu. See `LICENSE`.
+GNU Lesser General Public License v3.0. See `LICENSE`.
