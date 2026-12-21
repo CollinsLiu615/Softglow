@@ -65,7 +65,7 @@ To uninstall, delete the folder or zip.
 - `shaders/` - the shader pack itself (Overworld, Nether and End entries, options and lang files).
 - `screenshots/` - gallery images used on the project page.
 - `docs/` - the project page copy, listing text and screenshot captions.
-- `Softglow-1.0.0.zip` - the ready-to-install pack.
+- `Softglow-1.1.0.zip` - the ready-to-install pack.
 
 ## Credits
 

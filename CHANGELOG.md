@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+### Fixed
+
+- Glow no longer produces a shifted "double image" at hard block edges. The halo is now gated by neighbourhood contrast, and the highlight threshold is higher, so only genuinely smooth bright areas bloom.
+
+### Changed
+
+- Slightly cleaner lighting in high-contrast scenes; the glow keeps its four texture taps.
+
 ## 1.0.0 - 2026-12-18
 
 First public release.
