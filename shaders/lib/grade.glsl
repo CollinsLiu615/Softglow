@@ -66,7 +66,7 @@ const vec3 SPLIT_LO = vec3(1.0060, 0.9988, 0.9950);
 const vec3 LIFT_TINT = vec3(1.0000, 0.9600, 0.9200);
 
 /* Glow /  */
-const float GLOW_THRESHOLD = 0.72;   /* only real highlights bleed /  */
+const float GLOW_THRESHOLD = 0.82;   /* only real highlights bleed /  */
 
 /* Strength of the individual stages /  */
 const float CONTRAST_AMOUNT = 0.11;  /* only ~10% of the S-curve /  10% */
@@ -139,21 +139,24 @@ vec3 sceneTint(float sunAngle, float warmth, float overworld) {
  * is added. That is what keeps the glow from washing the image out.
  *  ( - )
  */
-vec3 glowHalo(vec3 center, vec3 n, vec3 e, vec3 s, vec3 w, float strength) {
+vec3 glowHalo(vec3 center, vec3 n, vec3 e, vec3 s, vec3 w, vec4 weights,
+              float strength, float sky) {
     vec3 c  = max(center - GLOW_THRESHOLD, 0.0);
-    vec3 nb = max(n - GLOW_THRESHOLD, 0.0)
-            + max(e - GLOW_THRESHOLD, 0.0)
-            + max(s - GLOW_THRESHOLD, 0.0)
-            + max(w - GLOW_THRESHOLD, 0.0);
+    vec3 nb = max(n - GLOW_THRESHOLD, 0.0) * weights.x
+            + max(e - GLOW_THRESHOLD, 0.0) * weights.y
+            + max(s - GLOW_THRESHOLD, 0.0) * weights.z
+            + max(w - GLOW_THRESHOLD, 0.0) * weights.w;
     vec3 halo = nb * 0.25;
 
-    /* Suppress the halo where the neighbourhood is a hard block edge. A
-     * shifted copy of a hard edge is what reads as a "double image"; smooth
-     * bright areas (sun, lava, clouds) keep their glow.
-     * 方块硬边附近抑制光晕，避免出现重影；平滑亮部（太阳、岩浆、云）保留泛光。 */
+    /* Hard edges (block boundaries) must not glow: a shifted copy of a
+     * hard edge reads as a double image. The sky layer is exempt so the
+     * sun, moon and clouds still bloom; the depth mask already keeps the
+     * glow from leaking across geometry edges.
+     * 方块硬边不泛光，避免重影；天空层除外（日月、云仍然发光）。 */
     float ln = luma(n), le = luma(e), ls = luma(s), lw = luma(w);
     float spread = max(max(ln, le), max(ls, lw)) - min(min(ln, le), min(ls, lw));
-    float gate = 1.0 - smoothstep(0.20, 0.50, spread);
+    float edgeGate = 1.0 - smoothstep(0.03, 0.14, spread);
+    float gate = mix(edgeGate, 1.0, sky);
 
     return max(halo - c, 0.0) * strength * gate;
 }

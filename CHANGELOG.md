@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.2.0 - 2026-12-22
+
+### Fixed
+
+- Removed the remaining glow ghosting at block boundaries. The glow is now depth-aware: on sky pixels it only accepts taps that are also sky, so terrain silhouettes never bleed into the sky, and on terrain it relies on a strict neighbour-luminance gate (0.03-0.14), so hard block edges do not glow.
+- The highlight threshold was raised from 0.72 to 0.82, so the bright horizon band of the sky no longer triggers the glow.
+- The sky horizon seam is now removed with a proper depth-masked vertical Gaussian blur (offsets -8, -4, 0, +4, +8 px, sigma 6 px) over sky pixels only. Unlike the previous ±5 px step blend, a Gaussian cannot create a new line; the blend weights do not depend on edge detection. Terrain, water, clouds, sun and moon are excluded by depth and colour checks.
+
+### Changed
+
+- Glow radius for the "soft" level is 4.0 px (was 2.8 px), giving a slightly wider and softer halo.
+- The glow's terrain path no longer fetches extra depth samples, which keeps the GPU cost down.
+
+### Performance
+
+Measured offscreen at 1440x900 on an Intel HD Graphics 6000 (GPU timer queries, 4 runs x 600 iterations, against a passthrough baseline):
+
+| Mode | Extra GPU time (median) | Of a 60 fps frame |
+| --- | ---: | ---: |
+| `GLOW=0` | +0.52 ms | 3.1% |
+| `GLOW=1` (default) | +1.19 ms | 7.2% |
+| `GLOW=2` | +1.22 ms | 7.3% |
+
+Worst single run: +1.38 ms = 8.3% of a 60 fps frame (design cap 10%).
+
 ## 1.1.0 - 2026-12-22
 
 ### Fixed

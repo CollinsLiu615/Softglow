@@ -21,7 +21,15 @@ The pack is written to the OptiFine shaderpack format (GLSL 1.20) and also runs 
 
 ## Performance
 
-Softglow adds one full-screen pass and no extra render targets. At 1440×900 on an Intel HD Graphics 6000 the pass costs roughly 0.5–1.0 ms, about 3–6% of a 60 fps frame, within the pack's 10% design budget. Actual frame rate also depends on the CPU, memory, render distance and the integrated server.
+Softglow adds one full-screen pass and no extra render targets. Measured offscreen at 1440×900 on an Intel HD Graphics 6000 with GPU timer queries (`GL_EXT_timer_query`), four runs of 600 iterations, against a passthrough-copy baseline:
+
+| Mode | Extra GPU time (median) | Share of a 60 fps frame | Share of a 30 fps frame |
+| --- | ---: | ---: | ---: |
+| `GLOW=0` (no glow) | +0.52 ms | 3.1% | 1.6% |
+| `GLOW=1` (default, soft) | +1.19 ms | 7.2% | 3.6% |
+| `GLOW=2` (wide) | +1.22 ms | 7.3% | 3.7% |
+
+The worst single measurement was 1.38 ms, or 8.3% of a 60 fps frame. The 10% design cap corresponds to 1.67 ms at 60 fps and 3.33 ms at 30 fps. The machine was under external load during the measurements, so the figures are conservative. Actual frame rate also depends on the CPU, memory, render distance and the integrated server.
 
 ## Configuration
 

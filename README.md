@@ -22,12 +22,20 @@ The pack is written to the OptiFine shaderpack format (GLSL 1.20) and also runs 
 - Dimension moods: a Nether ember cast and an End violet cast, selected by the dimension program folders.
 - Fluid tints while the camera is inside water, lava or powder snow, with a subtle underwater caustic shimmer.
 - Rain adjustment: slightly lower saturation and a faint cool sheen.
-- Horizon-seam softening in the Overworld.
-- Optional glow (off / soft / wide), vignette and film grain.
+- Horizon-seam softening in the Overworld: a depth-masked vertical Gaussian blur over sky pixels only, which turns the hard sky/fog line into a gradient without touching terrain, clouds, sun or moon.
+- Optional glow (off / soft / wide): highlight only, depth-aware, so it never bleeds across block boundaries; vignette and film grain.
 
 ## Performance
 
-Softglow adds one full-screen pass and no extra render targets. At 1440×900 on an Intel HD Graphics 6000 the pass costs roughly 0.5–1.0 ms, about 3–6% of a 60 fps frame, within the pack's 10% design budget. Actual frame rate also depends on the CPU, memory, render distance and the integrated server.
+Softglow adds one full-screen pass and no extra render targets. Measured offscreen at 1440×900 on an Intel HD Graphics 6000 with GPU timer queries (`GL_EXT_timer_query`), 4 runs x 600 iterations, against a passthrough-copy baseline:
+
+| Mode | Extra GPU time (median) | Share of a 60 fps frame |
+| --- | ---: | ---: |
+| `GLOW=0` (no glow) | +0.52 ms | 3.1% |
+| `GLOW=1` (default, soft) | +1.19 ms | 7.2% |
+| `GLOW=2` (wide) | +1.22 ms | 7.3% |
+
+The worst single run was +1.38 ms, or 8.3% of a 60 fps frame - still within the pack's 10% design budget (1.67 ms at 60 fps, 3.33 ms at 30 fps). The machine was busy during the runs, so the numbers are conservative. These are GPU times for the Softglow pass only; they exclude Iris's own pipeline overhead. Actual frame rate also depends on the CPU, memory, render distance and the integrated server.
 
 ## Configuration
 
@@ -65,7 +73,7 @@ To uninstall, delete the folder or zip.
 - `shaders/` - the shader pack itself (Overworld, Nether and End entries, options and lang files).
 - `screenshots/` - gallery images used on the project page.
 - `docs/` - the project page copy, listing text and screenshot captions.
-- `Softglow-1.1.0.zip` - the ready-to-install pack.
+- `Softglow-1.2.0.zip` - the ready-to-install pack.
 
 ## Credits
 
